@@ -1,0 +1,94 @@
+
+
+playGame();
+
+function playGame(){
+    let humanScore = 0;
+    let computerScore = 0;
+    let round = 0;
+    playRound();
+    playRound();
+    playRound();
+    playRound();
+    playRound();
+
+    let winner = (humanScore > computerScore )? "You!" : (humanScore < computerScore) ? "Computer ": "No winner Tie!";
+console.log(`Winner : ${winner} You score ${humanScore}, Computer scores:${computerScore}`);
+
+function playRound(humanSelection,computerSelection){
+
+    ++round;
+    humanSelection = getHumanChoice().toLowerCase();
+    computerSelection = getComputerChoice();
+    
+    if((humanSelection == "rock") && (computerSelection == "scissor")){
+        
+        console.log(`Round : ${round} You win! Rock beats Scissor`);
+        ++humanScore ;
+    }
+     else if((humanSelection == "scissor") && (computerSelection == "rock")){
+        
+        console.log(`Round : ${round} You lose! Rock beats Scissor`);
+        ++computerScore ;
+    }
+
+
+
+    else if((humanSelection == "rock") && (computerSelection == "paper")){
+        
+        console.log(`Round : ${round} You lose! Paper beats Rock`);
+        ++computerScore ;
+    }
+     else if((humanSelection == "paper") && (computerSelection == "rock")){
+        
+        console.log(`Round : ${round} You win! Paper beats Rock`);
+        ++humanScore ;
+    }
+
+
+    else if((humanSelection == "scissor") && (computerSelection == "paper")){
+        
+        console.log(`Round : ${round} You win! Paper beats Rock`);
+        ++humanScore ;
+    }
+    else if((humanSelection == "paper") && (computerSelection == "scissor")){
+        
+        console.log(`Round : ${round} You lose! Scissor beats Paper`);
+        ++computerScore ;
+    }
+    
+   
+    else{
+        console.log(`Round : ${round} Tie! Neither you or the Computer wins`);
+    }
+    
+
+}
+
+}
+
+
+function getComputerChoice(){
+    const sampleSpace = ["rock","paper","scissor"];
+    const ranNum = Math.floor(Math.random() * 3);
+    let computerChoice;
+    if(ranNum===0){
+        computerChoice = "rock";
+    }
+    else if(ranNum===1){
+        computerChoice = "paper";
+    }
+    else{
+      computerChoice = "scissor";
+    }
+   // computerChoice= sampleSpace[ranNum];
+    return computerChoice;
+     
+    }
+   
+    function getHumanChoice(){
+        let humanChoice = prompt("Enter your choice:", "rock").trim();
+        return humanChoice;
+
+    }
+
