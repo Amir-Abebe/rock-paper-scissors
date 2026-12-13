@@ -6,6 +6,14 @@ function playGame(){
     let humanScore = 0;
     let computerScore = 0;
     let round = 0;
+    console.log("****Game started with : Your score-" +humanScore+ "and Computer score - " +computerScore +"****");
+    /* U sing for loop for iterating through 5 rounds 
+    for(i=0; i<5; i++) {
+    playRound();
+    }
+    */
+  
+    
     playRound();
     playRound();
     playRound();
@@ -13,13 +21,17 @@ function playGame(){
     playRound();
 
     let winner = (humanScore > computerScore )? "You!" : (humanScore < computerScore) ? "Computer ": "No winner Tie!";
-console.log(`Winner : ${winner} You score ${humanScore}, Computer scores:${computerScore}`);
+console.log(`${winner} win! You score ${humanScore}, Computer scores:${computerScore}`);
 
 function playRound(humanSelection,computerSelection){
 
     ++round;
+    console.log( "Round "+ round +" has started");
+
     humanSelection = getHumanChoice().toLowerCase();
+    console.log("You select: " + humanSelection);
     computerSelection = getComputerChoice();
+    console.log("Computer selects: " + computerSelection);
     
     if((humanSelection == "rock") && (computerSelection == "scissor")){
         
@@ -69,7 +81,8 @@ function playRound(humanSelection,computerSelection){
 
 
 function getComputerChoice(){
-    const sampleSpace = ["rock","paper","scissor"];
+    //const sampleSpace = ["rock","paper","scissor"];
+    // computerChoice= sampleSpace[ranNum];
     const ranNum = Math.floor(Math.random() * 3);
     let computerChoice;
     if(ranNum===0){
@@ -81,7 +94,7 @@ function getComputerChoice(){
     else{
       computerChoice = "scissor";
     }
-   // computerChoice= sampleSpace[ranNum];
+   
     return computerChoice;
      
     }
